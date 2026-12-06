@@ -56,6 +56,16 @@ environment. Runs are serialized through the `dns-deploy` concurrency group.
 Actions are pinned to commit SHAs. Dependabot opens PRs for both, and those
 PRs get the usual preview run.
 
+## Lint
+
+[`.github/workflows/lint.yml`](.github/workflows/lint.yml) runs on every pull
+request and push to `main`, without access to the deSEC token:
+
+- `actionlint`: workflow syntax, expressions and embedded shell (shellcheck)
+- `zizmor`: security audit of the workflows and Dependabot config
+- `dnsconfig`: `go mod verify`, `dnscontrol check` and a `dnscontrol fmt`
+  check (run `go tool dnscontrol fmt` before committing)
+
 ## Setup
 
 1. Create a deSEC API token.

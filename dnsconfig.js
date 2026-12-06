@@ -96,11 +96,11 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     TXT("_github-pages-challenge-kiefer-networks", "67d73ff266432fb032ca026238885f"),
 
     // Self-hosted services
-    A("mdm", KN_HOST_V4),     AAAA("mdm", KN_HOST_V6),
-    A("docs", KN_HOST_V4),    AAAA("docs", KN_HOST_V6),
-    A("photos", KN_HOST_V4),  AAAA("photos", KN_HOST_V6),
+    A("mdm", KN_HOST_V4), AAAA("mdm", KN_HOST_V6),
+    A("docs", KN_HOST_V4), AAAA("docs", KN_HOST_V6),
+    A("photos", KN_HOST_V4), AAAA("photos", KN_HOST_V6),
     A("webmail", KN_HOST_V4), AAAA("webmail", KN_HOST_V6),
-    A("apple", KN_HOST_V4),   AAAA("apple", KN_HOST_V6),
+    A("apple", KN_HOST_V4), AAAA("apple", KN_HOST_V6),
 
     // Only Let's Encrypt may issue certificates (GitHub Pages and the host both use it)
     CAA("@", "issue", "letsencrypt.org"),
