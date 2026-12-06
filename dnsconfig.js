@@ -15,61 +15,49 @@ var DSP_DESEC = NewDnsProvider("desec");
 var DESEC_NS_TTL = NAMESERVER_TTL("3600");
 
 // ---------------------------------------------------------------------------
-// kiefer-networks.de (mail at SimpleLogin)
+// kiefer-networks.de (mail at Google Workspace)
 // ---------------------------------------------------------------------------
 
+// Self-hosted services all run on the same host.
+var KN_HOST_V4 = "2.29.138.139";
+var KN_HOST_V6 = "2a01:4f9:c015:e215::1";
+
 D("kiefer-networks.de", REG_INWX, DnsProvider(DSP_DESEC),
-    DefaultTTL(86400),
+    DefaultTTL(3600),
     DESEC_NS_TTL,
 
-    // Web
+    // Web (GitHub Pages)
     A("@", "185.199.108.153"),
     A("@", "185.199.109.153"),
     A("@", "185.199.110.153"),
     A("@", "185.199.111.153"),
-
     AAAA("@", "2606:50c0:8000::153"),
     AAAA("@", "2606:50c0:8001::153"),
     AAAA("@", "2606:50c0:8002::153"),
     AAAA("@", "2606:50c0:8003::153"),
-
     CNAME("www", "kiefer-networks.github.io."),
+    TXT("_github-pages-challenge-kiefer-networks", "67d73ff266432fb032ca026238885f"),
 
-    // MDM host
-    A("mdm", "2.29.138.139"),
-    AAAA("mdm", "2a01:4f9:c015:e215::1"),
+    // Self-hosted services
+    A("mdm", KN_HOST_V4),     AAAA("mdm", KN_HOST_V6),
+    A("docs", KN_HOST_V4),    AAAA("docs", KN_HOST_V6),
+    A("photos", KN_HOST_V4),  AAAA("photos", KN_HOST_V6),
+    A("webmail", KN_HOST_V4), AAAA("webmail", KN_HOST_V6),
+    A("apple", KN_HOST_V4),   AAAA("apple", KN_HOST_V6),
 
-    // Docs
-    A("docs", "2.29.138.139"),
-    AAAA("docs", "2a01:4f9:c015:e215::1"),
+    // Only Let's Encrypt may issue certificates (GitHub Pages and the host both use it)
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
 
-    // Photos
-    A("photos", "2.29.138.139"),
-    AAAA("photos", "2a01:4f9:c015:e215::1"),
-
-    // Webmail
-    A("webmail", "2.29.138.139"),
-    AAAA("webmail", "2a01:4f9:c015:e215::1"),
-
-    // Apple
-    A("apple", "2.29.138.139"),
-    AAAA("apple", "2a01:4f9:c015:e215::1"),
-
-    // Apple domain verification
-    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8"),
-
-    // Mail (SimpleLogin)
-    MX("@", 10, "mx1.simplelogin.co."),
-    MX("@", 20, "mx2.simplelogin.co."),
-    CNAME("dkim._domainkey", "dkim._domainkey.simplelogin.co."),
-    CNAME("dkim02._domainkey", "dkim02._domainkey.simplelogin.co."),
-    CNAME("dkim03._domainkey", "dkim03._domainkey.simplelogin.co."),
-
-    // TXT
-    TXT("@", "v=spf1 include:simplelogin.co ~all"),
+    // Mail (Google Workspace)
+    MX("@", 1, "smtp.google.com."),
+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
     TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
-    TXT("@", "sl-verification=mqcspdpmkdnsxxrtdqkcqivrpcgxvl"),
-    TXT("_github-pages-challenge-kiefer-networks", "67d73ff266432fb032ca026238885f")
+    // TODO: add TXT("google._domainkey", "v=DKIM1; k=rsa; p=...") from Admin console > Gmail > Authenticate email
+
+    // Domain verification
+    TXT("@", "google-site-verification=6sBUsOcFkB8ZGJmqSd4j6gC04NTN5-Ymoxz-pYC88ic"),
+    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
 );
 
 // ---------------------------------------------------------------------------
