@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Pinned action SHAs in the workflow.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  # dnscontrol, pinned as a Go tool in go.mod. Only track dnscontrol itself;
+  # its transitive dependencies follow its own go.mod.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: github.com/DNSControl/dnscontrol/v4
+        dependency-type: all
+    commit-message:
+      prefix: deps
