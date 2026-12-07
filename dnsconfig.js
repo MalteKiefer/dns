@@ -187,7 +187,19 @@ D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
     DESEC_NS_TTL,
     GITHUB_PAGES,
     CNAME("www", "maltekiefer.github.io."),
-    SIMPLELOGIN("nxbyddvtcktlaanbsukvsojvmjhsyx")
+
+    // Only Let's Encrypt may issue certificates (GitHub Pages uses it)
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail (Google Workspace, secondary domain of kiefer-networks.de).
+    // google._domainkey follows once DKIM is generated in the Admin Console.
+    MX("@", 1, "smtp.google.com."),
+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
+    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
+
+    // Domain verification
+    TXT("@", "google-site-verification=Il46n14lUBZwqw02imynLr7zs1i--VFwKLabVkvhxik")
 );
 
 D("slimrmm.io", REG_NONE, DnsProvider(DSP_DESEC),

@@ -9,7 +9,7 @@ DNS records for several personal domains, managed as code with
 | Zone | Purpose |
 | --- | --- |
 | `kiefer-networks.de` | Web (GitHub Pages), self-hosted services, Google Workspace mail |
-| `debgen.org` | Web (GitHub Pages) and SimpleLogin mail |
+| `debgen.org` | Web (GitHub Pages) and Google Workspace mail |
 | `lighthouse-bayreuth.de` | Web and Microsoft 365 mail |
 | `lighthouse-franken.de` | Web and Microsoft 365 mail |
 | `lighthouse-kirche.de` | Web and Microsoft 365 mail |
