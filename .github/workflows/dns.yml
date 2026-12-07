@@ -31,8 +31,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Only the live push needs the protected environment.
-    environment: ${{ github.event_name == 'pull_request' && '' || 'production' }}
+    # Only the live push needs the protected environment. The true branch of
+    # an `a && b || c` expression must be truthy, so test for the push case.
+    environment: ${{ github.event_name != 'pull_request' && 'production' || '' }}
     env:
       DESEC_TOKEN: ${{ secrets.DESEC_TOKEN }}
     steps:

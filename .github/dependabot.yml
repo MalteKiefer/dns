@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Only take releases that are at least a week old.
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
 
@@ -14,6 +17,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Only take releases that are at least a week old.
+    cooldown:
+      default-days: 7
     allow:
       - dependency-name: github.com/DNSControl/dnscontrol/v4
         dependency-type: all
