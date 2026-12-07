@@ -187,7 +187,19 @@ D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
     DESEC_NS_TTL,
     GITHUB_PAGES,
     CNAME("www", "maltekiefer.github.io."),
-    SIMPLELOGIN("nxbyddvtcktlaanbsukvsojvmjhsyx")
+
+    // Only Let's Encrypt may issue certificates (GitHub Pages uses it)
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail (Google Workspace, secondary domain of kiefer-networks.de)
+    MX("@", 1, "smtp.google.com."),
+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
+    TXT("google._domainkey", "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25+dO3OgTeVLJjwLygui/fYfxTIZ5ZjivAyFtes/KWrE+NCTTJSD6lkBMuzjh2XayLNnuwvn7Stme+XEdxJSXm0vlKJv8EWl3Lc3gjmtcTnMCTFQlPk7PAOtOHGnmwEpCPUS1qEeDDfNe1Rm+U2zUOVQxBDr95ahGCGVtwqgczulc81uY4A42zIN4ViCrh1GsriLtJtFDlTL3dDsjyeEtIPmEmowdGcbP47LIaNRu26hfvL+8oIndCdXhvSMmQez9LqCkJBg1SQPYYuy8yjiioPBOLZYYQ8+6xjfUXog5doHr8z88XHUdwOvcRhrD7Jk/gJErcqcS6kOC7+ATQP6KwIDAQAB"),
+    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
+
+    // Domain verification
+    TXT("@", "google-site-verification=Il46n14lUBZwqw02imynLr7zs1i--VFwKLabVkvhxik")
 );
 
 D("slimrmm.io", REG_NONE, DnsProvider(DSP_DESEC),
@@ -205,11 +217,20 @@ D("sshvault.app", REG_NONE, DnsProvider(DSP_DESEC),
 D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    SIMPLELOGIN("mfkhtbkycpqwgmhkhgprjxezsnikxk"),
 
     // GitHub Pages docs site
     CNAME("docs", "maltekiefer.github.io."),
 
     // Only Let's Encrypt may issue certificates for this domain
-    CAA("@", "issue", "letsencrypt.org")
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail (Google Workspace, secondary domain of kiefer-networks.de)
+    MX("@", 1, "smtp.google.com."),
+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
+    TXT("google._domainkey", "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmOayvrALrngFJJGtBWc7DBVLlxIqNJ2OuuP0+l3o8OmKHSMIEWXCufwhrPKp9j5ql84QusTaduI24FycUe3ZPyFBz3O9pjVSfrlr44xGYYFVuZDsse8Rqgob1+lZRNZoDWaBrZr9XGFdFaysZtndQ4/1jaovEVO8AnXjIZyRSljsP4bUILmfbvWsXA12z+frGrOCxEQdeMnl1gbh+YWBhvZCrp990u6LeytSCWTsr5ORpbVL9Z2yPWMRFrmp5cGkShbMPBm4G79W6e+0IuooCJbFcGGty1VWPc2WeE/9NhKdgWru7u0M7HDSdDN+H6gKeYPRCXccRoSE2TPPGEiZgQIDAQAB"),
+    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
+
+    // Domain verification
+    TXT("@", "google-site-verification=Jy2RcQLffnB1yQ-yKYH5Qqkt_hKbvvJ8gEQiV6xvyOo")
 );

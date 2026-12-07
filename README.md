@@ -9,13 +9,13 @@ DNS records for several personal domains, managed as code with
 | Zone | Purpose |
 | --- | --- |
 | `kiefer-networks.de` | Web (GitHub Pages), self-hosted services, Google Workspace mail |
-| `debgen.org` | Web (GitHub Pages) and SimpleLogin mail |
+| `debgen.org` | Web (GitHub Pages) and Google Workspace mail |
 | `lighthouse-bayreuth.de` | Web and Microsoft 365 mail |
 | `lighthouse-franken.de` | Web and Microsoft 365 mail |
 | `lighthouse-kirche.de` | Web and Microsoft 365 mail |
 | `lighthouse-kirchen.de` | Web and Microsoft 365 mail |
 | `lighthouse-kronach.de` | Web and Microsoft 365 mail |
-| `limdm.com` | Docs (GitHub Pages) and SimpleLogin mail |
+| `limdm.com` | Docs (GitHub Pages) and Google Workspace mail |
 | `mailgermania.de` | SimpleLogin mail |
 | `p37.nexus` | SimpleLogin mail |
 | `pinlo.me` | SimpleLogin mail, wildcard to NetBird |
