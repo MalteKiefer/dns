@@ -213,10 +213,10 @@ D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issue", "letsencrypt.org"),
     CAA("@", "issuewild", ";"),
 
-    // Mail (Google Workspace, secondary domain of kiefer-networks.de).
-    // google._domainkey follows once DKIM is generated in the Admin Console.
+    // Mail (Google Workspace, secondary domain of kiefer-networks.de)
     MX("@", 1, "smtp.google.com."),
     TXT("@", "v=spf1 include:_spf.google.com ~all"),
+    TXT("google._domainkey", "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmOayvrALrngFJJGtBWc7DBVLlxIqNJ2OuuP0+l3o8OmKHSMIEWXCufwhrPKp9j5ql84QusTaduI24FycUe3ZPyFBz3O9pjVSfrlr44xGYYFVuZDsse8Rqgob1+lZRNZoDWaBrZr9XGFdFaysZtndQ4/1jaovEVO8AnXjIZyRSljsP4bUILmfbvWsXA12z+frGrOCxEQdeMnl1gbh+YWBhvZCrp990u6LeytSCWTsr5ORpbVL9Z2yPWMRFrmp5cGkShbMPBm4G79W6e+0IuooCJbFcGGty1VWPc2WeE/9NhKdgWru7u0M7HDSdDN+H6gKeYPRCXccRoSE2TPPGEiZgQIDAQAB"),
     TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
 
     // Domain verification
