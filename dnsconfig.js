@@ -205,11 +205,20 @@ D("sshvault.app", REG_NONE, DnsProvider(DSP_DESEC),
 D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    SIMPLELOGIN("mfkhtbkycpqwgmhkhgprjxezsnikxk"),
 
     // GitHub Pages docs site
     CNAME("docs", "maltekiefer.github.io."),
 
     // Only Let's Encrypt may issue certificates for this domain
-    CAA("@", "issue", "letsencrypt.org")
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail (Google Workspace, secondary domain of kiefer-networks.de).
+    // google._domainkey follows once DKIM is generated in the Admin Console.
+    MX("@", 1, "smtp.google.com."),
+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
+    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
+
+    // Domain verification
+    TXT("@", "google-site-verification=Jy2RcQLffnB1yQ-yKYH5Qqkt_hKbvvJ8gEQiV6xvyOo")
 );
