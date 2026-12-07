@@ -48,6 +48,20 @@ function SIMPLELOGIN(verification) {
     return records;
 }
 
+// Mail at Google Workspace (kiefer-networks.de is primary, the others are
+// secondary domains).
+//   verification: google-site-verification token
+//   dkim:         google._domainkey TXT value from the Admin Console
+function GOOGLE_WORKSPACE(verification, dkim) {
+    return [
+        MX("@", 1, "smtp.google.com."),
+        TXT("@", "v=spf1 include:_spf.google.com ~all"),
+        TXT("google._domainkey", dkim),
+        TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
+        TXT("@", "google-site-verification=" + verification)
+    ];
+}
+
 // Lighthouse web host, shared by all lighthouse-* zones.
 var LIGHTHOUSE_WEB = [
     A("@", "103.241.50.181"),
@@ -98,22 +112,14 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     // Self-hosted services
     A("mdm", KN_HOST_V4), AAAA("mdm", KN_HOST_V6),
     A("docs", KN_HOST_V4), AAAA("docs", KN_HOST_V6),
-    A("photos", KN_HOST_V4), AAAA("photos", KN_HOST_V6),
-    A("webmail", KN_HOST_V4), AAAA("webmail", KN_HOST_V6),
-    A("apple", KN_HOST_V4), AAAA("apple", KN_HOST_V6),
 
     // Only Let's Encrypt may issue certificates (GitHub Pages and the host both use it)
     CAA("@", "issue", "letsencrypt.org"),
     CAA("@", "issuewild", ";"),
 
-    // Mail (Google Workspace)
-    MX("@", 1, "smtp.google.com."),
-    TXT("@", "v=spf1 include:_spf.google.com ~all"),
-    TXT("google._domainkey", "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAucSdY+VJwbPocR8txSS+sH8e+XSE9xINaRlsBd1yFWXk25XprchSF6lokzYLMmx9qbCVGgzITOjLA4R2kfrlyZConJX46kKAsAuL5BzP5+P8SfNYImGPKRCkYRTz7o7aR9UkCe+ug14VOI9c3LE27NnCHyiQalk51RTmZtbfJisjDBX8Gc9mUkWVVRZZ2YfLz+QYWGVJA0Wsa9rAlqTjdrDnqe8JpS2EXO06ItZN4Iu1McdlDugVopF4pDA5v6HUMv9K1zm4yUOiK4yByqUBvAyxNNBEmoPsGlMNVTyZYAE9Qf0AI0ObJ7j40/i8N7ebPZ6sAtvvwyBZl3hSrz0AEQIDAQAB"),
-    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
-
-    // Domain verification
-    TXT("@", "google-site-verification=6sBUsOcFkB8ZGJmqSd4j6gC04NTN5-Ymoxz-pYC88ic"),
+    // Mail
+    GOOGLE_WORKSPACE("6sBUsOcFkB8ZGJmqSd4j6gC04NTN5-Ymoxz-pYC88ic",
+        "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAucSdY+VJwbPocR8txSS+sH8e+XSE9xINaRlsBd1yFWXk25XprchSF6lokzYLMmx9qbCVGgzITOjLA4R2kfrlyZConJX46kKAsAuL5BzP5+P8SfNYImGPKRCkYRTz7o7aR9UkCe+ug14VOI9c3LE27NnCHyiQalk51RTmZtbfJisjDBX8Gc9mUkWVVRZZ2YfLz+QYWGVJA0Wsa9rAlqTjdrDnqe8JpS2EXO06ItZN4Iu1McdlDugVopF4pDA5v6HUMv9K1zm4yUOiK4yByqUBvAyxNNBEmoPsGlMNVTyZYAE9Qf0AI0ObJ7j40/i8N7ebPZ6sAtvvwyBZl3hSrz0AEQIDAQAB"),
     TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
 );
 
@@ -192,14 +198,9 @@ D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issue", "letsencrypt.org"),
     CAA("@", "issuewild", ";"),
 
-    // Mail (Google Workspace, secondary domain of kiefer-networks.de)
-    MX("@", 1, "smtp.google.com."),
-    TXT("@", "v=spf1 include:_spf.google.com ~all"),
-    TXT("google._domainkey", "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25+dO3OgTeVLJjwLygui/fYfxTIZ5ZjivAyFtes/KWrE+NCTTJSD6lkBMuzjh2XayLNnuwvn7Stme+XEdxJSXm0vlKJv8EWl3Lc3gjmtcTnMCTFQlPk7PAOtOHGnmwEpCPUS1qEeDDfNe1Rm+U2zUOVQxBDr95ahGCGVtwqgczulc81uY4A42zIN4ViCrh1GsriLtJtFDlTL3dDsjyeEtIPmEmowdGcbP47LIaNRu26hfvL+8oIndCdXhvSMmQez9LqCkJBg1SQPYYuy8yjiioPBOLZYYQ8+6xjfUXog5doHr8z88XHUdwOvcRhrD7Jk/gJErcqcS6kOC7+ATQP6KwIDAQAB"),
-    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
-
-    // Domain verification
-    TXT("@", "google-site-verification=Il46n14lUBZwqw02imynLr7zs1i--VFwKLabVkvhxik")
+    // Mail
+    GOOGLE_WORKSPACE("Il46n14lUBZwqw02imynLr7zs1i--VFwKLabVkvhxik",
+        "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25+dO3OgTeVLJjwLygui/fYfxTIZ5ZjivAyFtes/KWrE+NCTTJSD6lkBMuzjh2XayLNnuwvn7Stme+XEdxJSXm0vlKJv8EWl3Lc3gjmtcTnMCTFQlPk7PAOtOHGnmwEpCPUS1qEeDDfNe1Rm+U2zUOVQxBDr95ahGCGVtwqgczulc81uY4A42zIN4ViCrh1GsriLtJtFDlTL3dDsjyeEtIPmEmowdGcbP47LIaNRu26hfvL+8oIndCdXhvSMmQez9LqCkJBg1SQPYYuy8yjiioPBOLZYYQ8+6xjfUXog5doHr8z88XHUdwOvcRhrD7Jk/gJErcqcS6kOC7+ATQP6KwIDAQAB")
 );
 
 D("slimrmm.io", REG_NONE, DnsProvider(DSP_DESEC),
@@ -225,12 +226,7 @@ D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issue", "letsencrypt.org"),
     CAA("@", "issuewild", ";"),
 
-    // Mail (Google Workspace, secondary domain of kiefer-networks.de)
-    MX("@", 1, "smtp.google.com."),
-    TXT("@", "v=spf1 include:_spf.google.com ~all"),
-    TXT("google._domainkey", "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmOayvrALrngFJJGtBWc7DBVLlxIqNJ2OuuP0+l3o8OmKHSMIEWXCufwhrPKp9j5ql84QusTaduI24FycUe3ZPyFBz3O9pjVSfrlr44xGYYFVuZDsse8Rqgob1+lZRNZoDWaBrZr9XGFdFaysZtndQ4/1jaovEVO8AnXjIZyRSljsP4bUILmfbvWsXA12z+frGrOCxEQdeMnl1gbh+YWBhvZCrp990u6LeytSCWTsr5ORpbVL9Z2yPWMRFrmp5cGkShbMPBm4G79W6e+0IuooCJbFcGGty1VWPc2WeE/9NhKdgWru7u0M7HDSdDN+H6gKeYPRCXccRoSE2TPPGEiZgQIDAQAB"),
-    TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
-
-    // Domain verification
-    TXT("@", "google-site-verification=Jy2RcQLffnB1yQ-yKYH5Qqkt_hKbvvJ8gEQiV6xvyOo")
+    // Mail
+    GOOGLE_WORKSPACE("Jy2RcQLffnB1yQ-yKYH5Qqkt_hKbvvJ8gEQiV6xvyOo",
+        "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmOayvrALrngFJJGtBWc7DBVLlxIqNJ2OuuP0+l3o8OmKHSMIEWXCufwhrPKp9j5ql84QusTaduI24FycUe3ZPyFBz3O9pjVSfrlr44xGYYFVuZDsse8Rqgob1+lZRNZoDWaBrZr9XGFdFaysZtndQ4/1jaovEVO8AnXjIZyRSljsP4bUILmfbvWsXA12z+frGrOCxEQdeMnl1gbh+YWBhvZCrp990u6LeytSCWTsr5ORpbVL9Z2yPWMRFrmp5cGkShbMPBm4G79W6e+0IuooCJbFcGGty1VWPc2WeE/9NhKdgWru7u0M7HDSdDN+H6gKeYPRCXccRoSE2TPPGEiZgQIDAQAB")
 );
