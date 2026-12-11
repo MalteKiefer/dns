@@ -112,7 +112,6 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     // Self-hosted services
     A("mdm", KN_HOST_V4), AAAA("mdm", KN_HOST_V6),
     A("docs", KN_HOST_V4), AAAA("docs", KN_HOST_V6),
-    A("auth", KN_HOST_V4), AAAA("auth", KN_HOST_V6),
 
     // Only Let's Encrypt may issue certificates (GitHub Pages and the host both use it)
     CAA("@", "issue", "letsencrypt.org"),
