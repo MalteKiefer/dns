@@ -8,26 +8,26 @@ DNS records for several personal domains, managed as code with
 
 | Zone | Purpose |
 | --- | --- |
-| `kiefer-networks.de` | Web (GitHub Pages), self-hosted services, Google Workspace mail |
-| `debgen.org` | Web (GitHub Pages) and Google Workspace mail |
+| `kiefer-networks.de` | Web (GitHub Pages), self-hosted services, mailbox.org mail |
+| `debgen.org` | Web (GitHub Pages) and mailbox.org mail |
 | `lighthouse-bayreuth.de` | Web and Microsoft 365 mail |
 | `lighthouse-franken.de` | Web and Microsoft 365 mail |
 | `lighthouse-kirche.de` | Web and Microsoft 365 mail |
 | `lighthouse-kirchen.de` | Web and Microsoft 365 mail |
 | `lighthouse-kronach.de` | Web and Microsoft 365 mail |
-| `limdm.com` | Docs (GitHub Pages) and Google Workspace mail |
+| `limdm.com` | Docs (GitHub Pages) and mailbox.org mail |
 | `mailgermania.de` | SimpleLogin mail |
-| `p37.nexus` | SimpleLogin mail |
-| `pinlo.me` | SimpleLogin mail, wildcard to NetBird |
-| `slimrmm.io` | SimpleLogin mail |
-| `sshvault.app` | SimpleLogin mail |
+| `p37.nexus` | mailbox.org mail |
+| `pinlo.me` | mailbox.org mail, wildcard to NetBird |
+| `slimrmm.io` | mailbox.org mail |
+| `sshvault.app` | mailbox.org mail |
 
 ## How it works
 
 - [`dnsconfig.js`](dnsconfig.js) — the single source of truth for every DNS
   record (web, mail, SPF/DKIM/DMARC, TXT verification). Shared record sets
-  live in helpers at the top: `SIMPLELOGIN()`, `M365()`, `GITHUB_PAGES` and
-  `LIGHTHOUSE_WEB`.
+  live in helpers at the top: `MAILBOX_ORG()`, `SIMPLELOGIN()`, `M365()`,
+  `GITHUB_PAGES` and `LIGHTHOUSE_WEB`.
 - [`creds.json`](creds.json) — provider configuration. It holds no secrets: the
   deSEC token is read at runtime from the `DESEC_TOKEN` environment variable.
 - [`.github/workflows/dns.yml`](.github/workflows/dns.yml) — CI/CD pipeline.
