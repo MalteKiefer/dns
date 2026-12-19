@@ -48,17 +48,35 @@ function SIMPLELOGIN(verification) {
     return records;
 }
 
-// Mail at Google Workspace (kiefer-networks.de is primary, the others are
-// secondary domains).
-//   verification: google-site-verification token
-//   dkim:         google._domainkey TXT value from the Admin Console
-function GOOGLE_WORKSPACE(verification, dkim) {
+// Mail at mailbox.org (custom domain).
+//   domain:       zone name, used for the DMARC and TLS-RPT report addresses
+//   verification: value of the mailbox.org domain verification TXT
+function MAILBOX_ORG(domain, verification) {
     return [
-        MX("@", 1, "smtp.google.com."),
-        TXT("@", "v=spf1 include:_spf.google.com ~all"),
-        TXT("google._domainkey", dkim),
-        TXT("_dmarc", "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"),
-        TXT("@", "google-site-verification=" + verification)
+        MX("@", 10, "mxext1.mailbox.org."),
+        MX("@", 10, "mxext2.mailbox.org."),
+        MX("@", 10, "mxext3.mailbox.org."),
+        MX("@", 10, "mxext4.mailbox.org."),
+
+        // DKIM: mailbox.org holds the keys, the CNAMEs let them rotate without
+        // a DNS change here.
+        CNAME("mbo0001._domainkey", "mbo0001._domainkey.mailbox.org."),
+        CNAME("mbo0002._domainkey", "mbo0002._domainkey.mailbox.org."),
+        CNAME("mbo0003._domainkey", "mbo0003._domainkey.mailbox.org."),
+        CNAME("mbo0004._domainkey", "mbo0004._domainkey.mailbox.org."),
+
+        // mailbox.org documents ~all; kept at -all since all outbound goes there.
+        TXT("@", "v=spf1 include:mailbox.org -all"),
+        TXT("_dmarc", "v=DMARC1; p=quarantine; rua=mailto:dmarc@" + domain + "; ruf=mailto:dmarc@" + domain + "; fo=1; adkim=s; aspf=s; pct=100"),
+        TXT("_smtp._tls", "v=TLSRPTv1; rua=mailto:tlsrpt@" + domain),
+        TXT("6ae9c48470696c7c52507e8c3ae83e0d888df6c7", verification),
+
+        // Client autodiscovery via SRV (RFC 6186). No autoconfig/autodiscover
+        // CNAMEs: mailbox.org only has certificates for its own hostnames, so a
+        // CNAME under this domain would fail TLS validation in the clients.
+        SRV("_autodiscover._tcp", 0, 1, 443, "auto.mailbox.org."),
+        SRV("_imaps._tcp", 0, 1, 993, "imap.mailbox.org."),
+        SRV("_submissions._tcp", 0, 1, 465, "smtp.mailbox.org.")
     ];
 }
 
@@ -93,7 +111,7 @@ function M365(domain, tenant, dkimDomain, msVerify) {
 }
 
 // ---------------------------------------------------------------------------
-// kiefer-networks.de (mail at Google Workspace)
+// kiefer-networks.de (mail at mailbox.org)
 // ---------------------------------------------------------------------------
 
 // Self-hosted services all run on the same host.
@@ -119,8 +137,7 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    GOOGLE_WORKSPACE("6sBUsOcFkB8ZGJmqSd4j6gC04NTN5-Ymoxz-pYC88ic",
-        "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAucSdY+VJwbPocR8txSS+sH8e+XSE9xINaRlsBd1yFWXk25XprchSF6lokzYLMmx9qbCVGgzITOjLA4R2kfrlyZConJX46kKAsAuL5BzP5+P8SfNYImGPKRCkYRTz7o7aR9UkCe+ug14VOI9c3LE27NnCHyiQalk51RTmZtbfJisjDBX8Gc9mUkWVVRZZ2YfLz+QYWGVJA0Wsa9rAlqTjdrDnqe8JpS2EXO06ItZN4Iu1McdlDugVopF4pDA5v6HUMv9K1zm4yUOiK4yByqUBvAyxNNBEmoPsGlMNVTyZYAE9Qf0AI0ObJ7j40/i8N7ebPZ6sAtvvwyBZl3hSrz0AEQIDAQAB"),
+    MAILBOX_ORG("kiefer-networks.de", "90bf257050527968655648da70bf454e39539ecd"),
     TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
 );
 
@@ -176,17 +193,21 @@ D("mailgermania.de", REG_NONE, DnsProvider(DSP_DESEC),
     SIMPLELOGIN()
 );
 
+// ---------------------------------------------------------------------------
+// Mail at mailbox.org
+// ---------------------------------------------------------------------------
+
 D("p37.nexus", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    SIMPLELOGIN("nfecsxestfpqfprhrwvvquavpijqto")
+    MAILBOX_ORG("p37.nexus", "59d36b6cbc4ea9e4ea241dba6c4f7cc56e29ff27")
 );
 
 D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     CNAME("*", "eu1.netbird.services."),
-    SIMPLELOGIN("dsqxnqgkzdembgyvvzddslxtsjgtfp")
+    MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9")
 );
 
 D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
@@ -200,20 +221,19 @@ D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    GOOGLE_WORKSPACE("Il46n14lUBZwqw02imynLr7zs1i--VFwKLabVkvhxik",
-        "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25+dO3OgTeVLJjwLygui/fYfxTIZ5ZjivAyFtes/KWrE+NCTTJSD6lkBMuzjh2XayLNnuwvn7Stme+XEdxJSXm0vlKJv8EWl3Lc3gjmtcTnMCTFQlPk7PAOtOHGnmwEpCPUS1qEeDDfNe1Rm+U2zUOVQxBDr95ahGCGVtwqgczulc81uY4A42zIN4ViCrh1GsriLtJtFDlTL3dDsjyeEtIPmEmowdGcbP47LIaNRu26hfvL+8oIndCdXhvSMmQez9LqCkJBg1SQPYYuy8yjiioPBOLZYYQ8+6xjfUXog5doHr8z88XHUdwOvcRhrD7Jk/gJErcqcS6kOC7+ATQP6KwIDAQAB")
+    MAILBOX_ORG("debgen.org", "9a52cfec4528232e2b2eb16b7aecb8d8dd664687")
 );
 
 D("slimrmm.io", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    SIMPLELOGIN("gowxudsbxpnqrjrejutbanxrbqgolq")
+    MAILBOX_ORG("slimrmm.io", "a0e340453f6e126239ef83e9bc51db5d80e41c80")
 );
 
 D("sshvault.app", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    SIMPLELOGIN("zowngavkktmpiemdzwibqwjhkxodsm")
+    MAILBOX_ORG("sshvault.app", "12aafb2114d6d6d4865d145c90f65ab3ec04ec8a")
 );
 
 D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
@@ -228,6 +248,5 @@ D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    GOOGLE_WORKSPACE("Jy2RcQLffnB1yQ-yKYH5Qqkt_hKbvvJ8gEQiV6xvyOo",
-        "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmOayvrALrngFJJGtBWc7DBVLlxIqNJ2OuuP0+l3o8OmKHSMIEWXCufwhrPKp9j5ql84QusTaduI24FycUe3ZPyFBz3O9pjVSfrlr44xGYYFVuZDsse8Rqgob1+lZRNZoDWaBrZr9XGFdFaysZtndQ4/1jaovEVO8AnXjIZyRSljsP4bUILmfbvWsXA12z+frGrOCxEQdeMnl1gbh+YWBhvZCrp990u6LeytSCWTsr5ORpbVL9Z2yPWMRFrmp5cGkShbMPBm4G79W6e+0IuooCJbFcGGty1VWPc2WeE/9NhKdgWru7u0M7HDSdDN+H6gKeYPRCXccRoSE2TPPGEiZgQIDAQAB")
+    MAILBOX_ORG("limdm.com", "31d6b1d4aa4acea8e12be0dca85c2611c48becce")
 );
