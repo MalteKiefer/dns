@@ -215,14 +215,8 @@ D("mailgermania.de", REG_NONE, DnsProvider(DSP_DESEC),
 );
 
 // ---------------------------------------------------------------------------
-// Mail at mailbox.org
+// Mail at Proton Mail
 // ---------------------------------------------------------------------------
-
-D("p37.nexus", REG_NONE, DnsProvider(DSP_DESEC),
-    DefaultTTL(3600),
-    DESEC_NS_TTL,
-    MAILBOX_ORG("p37.nexus", "59d36b6cbc4ea9e4ea241dba6c4f7cc56e29ff27")
-);
 
 D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
@@ -230,6 +224,32 @@ D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     CNAME("*", "eu1.netbird.services."),
     PROTON("pinlo.me", "a33ab0d8b32683e11dce692f17dd94ab5ef778d1",
         "dttdqoifvc467cthj4vjvvvonz432fazndtznw5d2jbsmhkmpf5gq")
+);
+
+D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
+    DefaultTTL(3600),
+    DESEC_NS_TTL,
+
+    // GitHub Pages docs site
+    CNAME("docs", "maltekiefer.github.io."),
+
+    // Only Let's Encrypt may issue certificates for this domain
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail
+    PROTON("limdm.com", "cdde6e5b749906d7c342357a5acffc290753b8be",
+        "dsrxhozyksbzoaxbcztymed7cq6yd7f7rgboeldu3exigcfyhc4pa")
+);
+
+// ---------------------------------------------------------------------------
+// Mail at mailbox.org
+// ---------------------------------------------------------------------------
+
+D("p37.nexus", REG_NONE, DnsProvider(DSP_DESEC),
+    DefaultTTL(3600),
+    DESEC_NS_TTL,
+    MAILBOX_ORG("p37.nexus", "59d36b6cbc4ea9e4ea241dba6c4f7cc56e29ff27")
 );
 
 D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
@@ -256,20 +276,4 @@ D("sshvault.app", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     MAILBOX_ORG("sshvault.app", "12aafb2114d6d6d4865d145c90f65ab3ec04ec8a")
-);
-
-D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
-    DefaultTTL(3600),
-    DESEC_NS_TTL,
-
-    // GitHub Pages docs site
-    CNAME("docs", "maltekiefer.github.io."),
-
-    // Only Let's Encrypt may issue certificates for this domain
-    CAA("@", "issue", "letsencrypt.org"),
-    CAA("@", "issuewild", ";"),
-
-    // Mail
-    PROTON("limdm.com", "cdde6e5b749906d7c342357a5acffc290753b8be",
-        "dsrxhozyksbzoaxbcztymed7cq6yd7f7rgboeldu3exigcfyhc4pa")
 );
