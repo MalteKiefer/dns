@@ -139,7 +139,8 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
 
     // Mail
     MAILBOX_ORG("kiefer-networks.de", "90bf257050527968655648da70bf454e39539ecd"),
-    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
+    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8"),
+    TXT("@", "protonmail-verification=70360223ffe0f92ba3adca81b172c9f5f1fd8df6")
 );
 
 // ---------------------------------------------------------------------------
@@ -208,7 +209,8 @@ D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     CNAME("*", "eu1.netbird.services."),
-    MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9")
+    MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9"),
+    TXT("@", "protonmail-verification=a33ab0d8b32683e11dce692f17dd94ab5ef778d1")
 );
 
 D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
@@ -249,5 +251,6 @@ D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    MAILBOX_ORG("limdm.com", "31d6b1d4aa4acea8e12be0dca85c2611c48becce")
+    MAILBOX_ORG("limdm.com", "31d6b1d4aa4acea8e12be0dca85c2611c48becce"),
+    TXT("@", "protonmail-verification=cdde6e5b749906d7c342357a5acffc290753b8be")
 );
