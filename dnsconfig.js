@@ -80,6 +80,25 @@ function MAILBOX_ORG(domain, verification) {
     ];
 }
 
+// Mail at Proton Mail (custom domain).
+//   domain:       zone name, used for the TLS-RPT report address
+//   verification: value of the protonmail-verification TXT
+//   dkim:         per domain ID in the DKIM targets shown by Proton
+function PROTON(domain, verification, dkim) {
+    var target = ".domainkey." + dkim + ".domains.proton.ch.";
+    return [
+        MX("@", 10, "mail.protonmail.ch."),
+        MX("@", 20, "mailsec.protonmail.ch."),
+        CNAME("protonmail._domainkey", "protonmail" + target),
+        CNAME("protonmail2._domainkey", "protonmail2" + target),
+        CNAME("protonmail3._domainkey", "protonmail3" + target),
+        TXT("@", "v=spf1 include:_spf.protonmail.ch ~all"),
+        TXT("_dmarc", "v=DMARC1; p=quarantine"),
+        TXT("_smtp._tls", "v=TLSRPTv1; rua=mailto:tlsrpt@" + domain),
+        TXT("@", "protonmail-verification=" + verification)
+    ];
+}
+
 // Lighthouse web host, shared by all lighthouse-* zones.
 var LIGHTHOUSE_WEB = [
     A("@", "103.241.50.181"),
@@ -111,7 +130,7 @@ function M365(domain, tenant, dkimDomain, msVerify) {
 }
 
 // ---------------------------------------------------------------------------
-// kiefer-networks.de (mail at mailbox.org)
+// kiefer-networks.de (mail at Proton Mail)
 // ---------------------------------------------------------------------------
 
 // Self-hosted services all run on the same host.
@@ -138,9 +157,9 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    MAILBOX_ORG("kiefer-networks.de", "90bf257050527968655648da70bf454e39539ecd"),
-    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8"),
-    TXT("@", "protonmail-verification=70360223ffe0f92ba3adca81b172c9f5f1fd8df6")
+    PROTON("kiefer-networks.de", "70360223ffe0f92ba3adca81b172c9f5f1fd8df6",
+        "dyxl53h76owmnlvomebmdm66swevq7smwbnriazrnjgagyexjkjma"),
+    TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
 );
 
 // ---------------------------------------------------------------------------
@@ -209,8 +228,8 @@ D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     CNAME("*", "eu1.netbird.services."),
-    MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9"),
-    TXT("@", "protonmail-verification=a33ab0d8b32683e11dce692f17dd94ab5ef778d1")
+    PROTON("pinlo.me", "a33ab0d8b32683e11dce692f17dd94ab5ef778d1",
+        "dttdqoifvc467cthj4vjvvvonz432fazndtznw5d2jbsmhkmpf5gq")
 );
 
 D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
@@ -251,6 +270,6 @@ D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    MAILBOX_ORG("limdm.com", "31d6b1d4aa4acea8e12be0dca85c2611c48becce"),
-    TXT("@", "protonmail-verification=cdde6e5b749906d7c342357a5acffc290753b8be")
+    PROTON("limdm.com", "cdde6e5b749906d7c342357a5acffc290753b8be",
+        "dsrxhozyksbzoaxbcztymed7cq6yd7f7rgboeldu3exigcfyhc4pa")
 );
