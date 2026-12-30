@@ -80,25 +80,6 @@ function MAILBOX_ORG(domain, verification) {
     ];
 }
 
-// Mail at Proton Mail (custom domain).
-//   domain:       zone name, used for the TLS-RPT report address
-//   verification: value of the protonmail-verification TXT
-//   dkim:         per domain ID in the DKIM targets shown by Proton
-function PROTON(domain, verification, dkim) {
-    var target = ".domainkey." + dkim + ".domains.proton.ch.";
-    return [
-        MX("@", 10, "mail.protonmail.ch."),
-        MX("@", 20, "mailsec.protonmail.ch."),
-        CNAME("protonmail._domainkey", "protonmail" + target),
-        CNAME("protonmail2._domainkey", "protonmail2" + target),
-        CNAME("protonmail3._domainkey", "protonmail3" + target),
-        TXT("@", "v=spf1 include:_spf.protonmail.ch ~all"),
-        TXT("_dmarc", "v=DMARC1; p=quarantine"),
-        TXT("_smtp._tls", "v=TLSRPTv1; rua=mailto:tlsrpt@" + domain),
-        TXT("@", "protonmail-verification=" + verification)
-    ];
-}
-
 // Lighthouse web host, shared by all lighthouse-* zones.
 var LIGHTHOUSE_WEB = [
     A("@", "103.241.50.181"),
@@ -130,7 +111,7 @@ function M365(domain, tenant, dkimDomain, msVerify) {
 }
 
 // ---------------------------------------------------------------------------
-// kiefer-networks.de (mail at Proton Mail)
+// kiefer-networks.de (mail at mailbox.org)
 // ---------------------------------------------------------------------------
 
 // Self-hosted services all run on the same host.
@@ -157,8 +138,7 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
     CAA("@", "issuewild", ";"),
 
     // Mail
-    PROTON("kiefer-networks.de", "70360223ffe0f92ba3adca81b172c9f5f1fd8df6",
-        "dyxl53h76owmnlvomebmdm66swevq7smwbnriazrnjgagyexjkjma"),
+    MAILBOX_ORG("kiefer-networks.de", "90bf257050527968655648da70bf454e39539ecd"),
     TXT("@", "apple-domain-verification=PLwAiO310kQfChn8")
 );
 
@@ -215,34 +195,6 @@ D("mailgermania.de", REG_NONE, DnsProvider(DSP_DESEC),
 );
 
 // ---------------------------------------------------------------------------
-// Mail at Proton Mail
-// ---------------------------------------------------------------------------
-
-D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
-    DefaultTTL(3600),
-    DESEC_NS_TTL,
-    CNAME("*", "eu1.netbird.services."),
-    PROTON("pinlo.me", "a33ab0d8b32683e11dce692f17dd94ab5ef778d1",
-        "dttdqoifvc467cthj4vjvvvonz432fazndtznw5d2jbsmhkmpf5gq")
-);
-
-D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
-    DefaultTTL(3600),
-    DESEC_NS_TTL,
-
-    // GitHub Pages docs site
-    CNAME("docs", "maltekiefer.github.io."),
-
-    // Only Let's Encrypt may issue certificates for this domain
-    CAA("@", "issue", "letsencrypt.org"),
-    CAA("@", "issuewild", ";"),
-
-    // Mail
-    PROTON("limdm.com", "cdde6e5b749906d7c342357a5acffc290753b8be",
-        "dsrxhozyksbzoaxbcztymed7cq6yd7f7rgboeldu3exigcfyhc4pa")
-);
-
-// ---------------------------------------------------------------------------
 // Mail at mailbox.org
 // ---------------------------------------------------------------------------
 
@@ -250,6 +202,13 @@ D("p37.nexus", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     MAILBOX_ORG("p37.nexus", "59d36b6cbc4ea9e4ea241dba6c4f7cc56e29ff27")
+);
+
+D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
+    DefaultTTL(3600),
+    DESEC_NS_TTL,
+    CNAME("*", "eu1.netbird.services."),
+    MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9")
 );
 
 D("debgen.org", REG_NONE, DnsProvider(DSP_DESEC),
@@ -276,4 +235,19 @@ D("sshvault.app", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
     MAILBOX_ORG("sshvault.app", "12aafb2114d6d6d4865d145c90f65ab3ec04ec8a")
+);
+
+D("limdm.com", REG_NONE, DnsProvider(DSP_DESEC),
+    DefaultTTL(3600),
+    DESEC_NS_TTL,
+
+    // GitHub Pages docs site
+    CNAME("docs", "maltekiefer.github.io."),
+
+    // Only Let's Encrypt may issue certificates for this domain
+    CAA("@", "issue", "letsencrypt.org"),
+    CAA("@", "issuewild", ";"),
+
+    // Mail
+    MAILBOX_ORG("limdm.com", "31d6b1d4aa4acea8e12be0dca85c2611c48becce")
 );
