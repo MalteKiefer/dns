@@ -114,7 +114,7 @@ function M365(domain, tenant, dkimDomain, msVerify) {
 // kiefer-networks.de (mail at mailbox.org)
 // ---------------------------------------------------------------------------
 
-// Self-hosted services all run on the same host.
+// Self-hosted services all run on the same host (also used by pinlo.me).
 var KN_HOST_V4 = "2.29.138.139";
 var KN_HOST_V6 = "2a01:4f9:c015:e215::1";
 
@@ -206,7 +206,12 @@ D("p37.nexus", REG_NONE, DnsProvider(DSP_DESEC),
 D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
-    CNAME("*", "eu1.netbird.services."),
+
+    // Apex, mail and everything else run on the self-hosted server
+    A("@", KN_HOST_V4), AAAA("@", KN_HOST_V6),
+    A("mail", KN_HOST_V4), AAAA("mail", KN_HOST_V6),
+    A("*", KN_HOST_V4), AAAA("*", KN_HOST_V6),
+
     MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9")
 );
 

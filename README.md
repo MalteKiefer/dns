@@ -18,7 +18,7 @@ DNS records for several personal domains, managed as code with
 | `limdm.com` | Docs (GitHub Pages) and mailbox.org mail |
 | `mailgermania.de` | SimpleLogin mail |
 | `p37.nexus` | mailbox.org mail |
-| `pinlo.me` | mailbox.org mail, wildcard to NetBird |
+| `pinlo.me` | mailbox.org mail, apex and wildcard to the self-hosted server |
 | `slimrmm.io` | mailbox.org mail |
 | `sshvault.app` | mailbox.org mail |
 
