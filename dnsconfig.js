@@ -207,10 +207,9 @@ D("pinlo.me", REG_NONE, DnsProvider(DSP_DESEC),
     DefaultTTL(3600),
     DESEC_NS_TTL,
 
-    // Apex, mail and everything else run on the self-hosted server
+    // Apex on the self-hosted server, everything else via NetBird
     A("@", KN_HOST_V4), AAAA("@", KN_HOST_V6),
-    A("mail", KN_HOST_V4), AAAA("mail", KN_HOST_V6),
-    A("*", KN_HOST_V4), AAAA("*", KN_HOST_V6),
+    CNAME("*", "eu1.netbird.services."),
 
     MAILBOX_ORG("pinlo.me", "8be14aa421b4e92fcc2a4e352c30ea970d7f9bc9")
 );
