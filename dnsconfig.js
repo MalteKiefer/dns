@@ -129,7 +129,6 @@ D("kiefer-networks.de", REG_NONE, DnsProvider(DSP_DESEC),
 
     // Self-hosted services
     A("mdm", KN_HOST_V4), AAAA("mdm", KN_HOST_V6),
-    A("docs", KN_HOST_V4), AAAA("docs", KN_HOST_V6),
     A("usage", KN_HOST_V4), AAAA("usage", KN_HOST_V6),
     A("notes", KN_HOST_V4), AAAA("notes", KN_HOST_V6),
     A("repo", KN_HOST_V4), AAAA("repo", KN_HOST_V6),
